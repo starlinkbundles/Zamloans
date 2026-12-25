@@ -1,0 +1,9 @@
+# ZamLoan Mobile Landing — Requirements
+
+1. Recreate the supplied mobile landing screen with the same overall visual hierarchy, whitespace, colors, copy, and responsive behavior.
+2. Include a ZamLoan wordmark at the top, hero copy for a payroll loan from K5,000 to K100,000, and a smiling person holding a phone on the right side of the hero.
+3. Include the curved coral/orange divider below the hero.
+4. Include the “Why Choose ZamLoan” section with these three benefits: “No Paperwork”, “Apply 100% via mobile”, and “Receive money within 1hr”.
+5. Include the coral rounded “Next” CTA and the footer links “User Care” and “Feedback” with a vertical divider.
+6. On tapping Next, transition to a phone-number entry view using the same brand styling. The phone screen must include a clear phone input, a continuation CTA, and a way to return to the landing view.
+7. The page must be usable on narrow mobile widths while remaining centered and readable on larger screens.
