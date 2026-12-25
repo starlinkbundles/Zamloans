@@ -49,6 +49,7 @@ a { color: inherit; text-decoration: none; }
 .phone-card .zam-logo { display: block; width: max-content; margin: 0 auto; font-size: 46px; }
 .phone-card .zam-logo i { left: 108px; height: 39px; }
 .phone-copy { margin: 125px auto 0; max-width: 540px; text-align: center; }
+.step-label { margin-bottom: 18px; color: #25b894; font-size: 16px; letter-spacing: .4px; }
 .phone-icon { display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; margin-bottom: 23px; color: #fff; background: #25c8a1; border-radius: 50%; }
 .phone-copy h1 { margin: 0; color: #593838; font-size: 34px; font-weight: 400; }
 .phone-copy p { margin: 17px auto 0; max-width: 450px; color: #888; font-size: 20px; line-height: 1.45; }
@@ -58,7 +59,10 @@ a { color: inherit; text-decoration: none; }
 .phone-input-wrap span { padding: 0 18px; color: #686868; border-right: 1px solid #e3e3e3; }
 .phone-input-wrap input { min-width: 0; flex: 1; height: 100%; padding: 0 17px; border: 0; outline: none; color: #444; font-size: 21px; }
 .phone-input-wrap:focus-within { border-color: #25c8a1; box-shadow: 0 0 0 3px rgba(37, 200, 161, .12); }
+.application-id-input { width: 100%; height: 66px; padding: 0 17px; border: 1px solid #d9d9d9; border-radius: 8px; outline: none; color: #444; font-size: 28px; letter-spacing: 10px; text-align: center; }
+.application-id-input:focus { border-color: #25c8a1; box-shadow: 0 0 0 3px rgba(37, 200, 161, .12); }
 .phone-continue { margin-top: 30px; display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 22px; }
+.phone-continue:disabled { cursor: not-allowed; opacity: .55; box-shadow: none; transform: none; }
 .phone-card .footer-links { margin-top: 100px; }
 
 @media (max-width: 680px) {
@@ -86,8 +90,10 @@ a { color: inherit; text-decoration: none; }
   .phone-card .zam-logo i { left: 89px; height: 33px; }
   .back-button { top: 27px; left: 18px; }
   .phone-copy { margin-top: 112px; }
+  .step-label { font-size: 14px; }
   .phone-copy h1 { font-size: 27px; }
   .phone-copy p { font-size: 17px; }
   .phone-form { margin-top: 44px; }
+  .application-id-input { height: 62px; font-size: 24px; }
   .phone-card .footer-links { margin-top: 80px; }
 }

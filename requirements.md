@@ -6,4 +6,5 @@
 4. Include the “Why Choose ZamLoan” section with these three benefits: “No Paperwork”, “Apply 100% via mobile”, and “Receive money within 1hr”.
 5. Include the coral rounded “Next” CTA and the footer links “User Care” and “Feedback” with a vertical divider.
 6. On tapping Next, transition to a phone-number entry view using the same brand styling. The phone screen must include a clear phone input, a continuation CTA, and a way to return to the landing view.
-7. The page must be usable on narrow mobile widths while remaining centered and readable on larger screens.
+7. After the phone-number step, Continue must advance to step 2 for entering a 4-digit application ID. The application-ID field accepts numeric input only, limits the value to four digits, disables submission until four digits are entered, and provides a back action to return to the phone step.
+8. The page must be usable on narrow mobile widths while remaining centered and readable on larger screens.

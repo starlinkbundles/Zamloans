@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, ChevronRight, Phone } from "lucide-react";
+import { ArrowLeft, Check, ChevronRight, Hash, Phone } from "lucide-react";
 import { useState } from "react";
 
 const HERO_IMAGE = "/manus-storage/public/async-images/SXxcSAzaTIC53I7ypYov4C/image-1.webp";
@@ -23,37 +23,54 @@ function Footer() {
 }
 
 export default function Home() {
-  const [screen, setScreen] = useState<"landing" | "phone">("landing");
+  const [screen, setScreen] = useState<"landing" | "phone" | "applicationId">("landing");
   const [phone, setPhone] = useState("");
+  const [applicationId, setApplicationId] = useState("");
 
-  if (screen === "phone") {
+  if (screen === "phone" || screen === "applicationId") {
+    const isApplicationStep = screen === "applicationId";
     return (
       <main className="app-shell phone-screen">
         <section className="phone-card" aria-labelledby="phone-title">
-          <button className="back-button" onClick={() => setScreen("landing")} aria-label="Go back">
+          <button className="back-button" onClick={() => setScreen(isApplicationStep ? "phone" : "landing")} aria-label="Go back">
             <ArrowLeft size={20} strokeWidth={1.8} />
           </button>
           <Logo />
           <div className="phone-copy">
-            <div className="phone-icon"><Phone size={24} strokeWidth={1.8} /></div>
-            <h1 id="phone-title">Enter your phone number</h1>
-            <p>We’ll use your number to help you apply for your payroll loan.</p>
+            <div className="step-label">Step {isApplicationStep ? "2" : "1"} of 2</div>
+            <div className="phone-icon">{isApplicationStep ? <Hash size={24} strokeWidth={1.8} /> : <Phone size={24} strokeWidth={1.8} />}</div>
+            <h1 id="phone-title">{isApplicationStep ? "Enter your application ID" : "Enter your phone number"}</h1>
+            <p>{isApplicationStep ? "Enter the 4-digit application ID sent to you to continue." : "We’ll use your number to help you apply for your payroll loan."}</p>
           </div>
-          <form onSubmit={(event) => event.preventDefault()} className="phone-form">
-            <label htmlFor="phone">Phone number</label>
-            <div className="phone-input-wrap">
-              <span>+260</span>
+          <form onSubmit={(event) => { event.preventDefault(); if (!isApplicationStep) setScreen("applicationId"); }} className="phone-form">
+            <label htmlFor={isApplicationStep ? "application-id" : "phone"}>{isApplicationStep ? "Application ID" : "Phone number"}</label>
+            {isApplicationStep ? (
               <input
-                id="phone"
-                inputMode="tel"
-                autoComplete="tel"
-                placeholder="97 000 0000"
-                value={phone}
-                onChange={(event) => setPhone(event.target.value.replace(/[^0-9 ]/g, ""))}
+                id="application-id"
+                className="application-id-input"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                placeholder="0000"
+                maxLength={4}
+                pattern="[0-9]{4}"
+                value={applicationId}
+                onChange={(event) => setApplicationId(event.target.value.replace(/\D/g, "").slice(0, 4))}
               />
-            </div>
-            <button type="submit" className="primary-button phone-continue">
-              Continue <ChevronRight size={19} />
+            ) : (
+              <div className="phone-input-wrap">
+                <span>+260</span>
+                <input
+                  id="phone"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="97 000 0000"
+                  value={phone}
+                  onChange={(event) => setPhone(event.target.value.replace(/[^0-9 ]/g, ""))}
+                />
+              </div>
+            )}
+            <button type="submit" className="primary-button phone-continue" disabled={isApplicationStep && applicationId.length !== 4}>
+              {isApplicationStep ? "Submit application" : "Continue"} <ChevronRight size={19} />
             </button>
           </form>
           <Footer />
