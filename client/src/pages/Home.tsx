@@ -9,7 +9,6 @@ function Logo() {
   return (
     <div className="zam-logo" aria-label="ZamLoan">
       <span className="zam-part">zam</span><span className="loan-part">loan</span>
-      <i aria-hidden="true" />
     </div>
   );
 }
