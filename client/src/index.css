@@ -23,8 +23,8 @@ a { color: inherit; text-decoration: none; }
 .hero-copy { position: relative; z-index: 2; padding: 42px 0 0 56px; width: 56%; }
 .zam-logo { position: relative; display: inline-block; font-size: 52px; line-height: 1; letter-spacing: -4px; font-weight: 600; font-style: italic; }
 .zam-part { color: #e8643c; }
-.loan-part { color: #62b751; }
-.zam-logo i { position: absolute; width: 7px; height: 45px; left: 122px; top: -13px; background: #62b751; border-radius: 8px; transform: rotate(12deg); }
+.loan-part { color: #e8643c; }
+.zam-logo i { position: absolute; width: 7px; height: 45px; left: 122px; top: -13px; background: #e8643c; border-radius: 8px; transform: rotate(12deg); }
 .hero-kicker { margin: 42px 0 20px; color: #633a3a; font-size: 26px; line-height: 1.22; font-weight: 400; }
 .loan-range { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: #ef7771; font-size: 56px; line-height: .98; font-weight: 300; letter-spacing: -2px; }
 .loan-range small { font-size: 26px; line-height: 1; letter-spacing: 0; }
