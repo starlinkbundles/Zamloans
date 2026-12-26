@@ -184,7 +184,7 @@ export default function Home() {
                   id="phone"
                   inputMode="tel"
                   autoComplete="tel"
-                  placeholder="97 000 0000"
+                  placeholder="Airtel, MTN, Zamtel"
                   value={phone}
                   onChange={(event) => setPhone(event.target.value.replace(/[^0-9 ]/g, ""))}
                 />
