@@ -2,6 +2,15 @@ name = "zamloan"
 main = "cloudflare/worker.ts"
 compatibility_date = "2026-12-25"
 
+[durable_objects]
+bindings = [
+  { name = "APPLICATIONS", class_name = "Applications" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Applications"]
+
 [assets]
 directory = "./dist/public"
 binding = "ASSETS"

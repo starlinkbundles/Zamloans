@@ -24,6 +24,6 @@ pnpm deploy:cloudflare
 
 After deployment, register the webhook by sending a POST request to `/api/telegram/register-webhook` with the Worker’s HTTPS URL in the JSON body and the derived webhook token in `X-Telegram-Bot-Api-Secret-Token`. The Worker derives a Telegram-compatible SHA-256 token when the stored secret contains unsupported characters, matching the validation used by `/api/telegram/webhook`.
 
-## Persistence note
+## Persistence
 
-The included Worker keeps pending review records in isolate memory so the project can deploy without provisioning a paid storage product. For production, bind a Cloudflare KV namespace, Durable Object, or D1 database and move the `applications` map into that store; otherwise a Worker restart can clear pending applications.
+Review records are stored in the `Applications` Durable Object configured in `wrangler.toml`. This is required because the phone submission and Telegram callback can be handled by different Worker isolates; isolate-local memory would cause the Approve/Reject buttons to report “Application not found.” The first deployment applies the `v1` Durable Object migration automatically.

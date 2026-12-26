@@ -1,7 +1,12 @@
 type AssetFetcher = { fetch(request: Request): Promise<Response> };
+type DurableObjectId = { readonly name?: string };
+type DurableObjectStub = { fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> };
+type DurableObjectNamespace = { idFromName(name: string): DurableObjectId; get(id: DurableObjectId): DurableObjectStub };
+type DurableObjectState = { storage: { get<T>(key: string): Promise<T | undefined>; put<T>(key: string, value: T): Promise<void> } };
 
 type Env = {
   ASSETS: AssetFetcher;
+  APPLICATIONS: DurableObjectNamespace;
   TELEGRAM_BOT_TOKEN: string;
   TELEGRAM_CHAT_ID: string;
   TELEGRAM_WEBHOOK_SECRET: string;
@@ -28,7 +33,6 @@ type TelegramUpdate = {
   };
 };
 
-const applications = new Map<string, Application>();
 const TELEGRAM_API = "https://api.telegram.org";
 
 function json(data: unknown, status = 200) {
@@ -72,6 +76,26 @@ function keyboard(applicationRef: string, step: Step) {
   };
 }
 
+function applicationStub(env: Env, applicationRef: string) {
+  const id = env.APPLICATIONS.idFromName(applicationRef);
+  return env.APPLICATIONS.get(id);
+}
+
+async function loadApplication(env: Env, applicationRef: string) {
+  const response = await applicationStub(env, applicationRef).fetch("https://applications/record");
+  if (!response.ok) return undefined;
+  return await response.json() as Application;
+}
+
+async function saveApplication(env: Env, application: Application) {
+  const response = await applicationStub(env, application.id).fetch("https://applications/record", {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(application),
+  });
+  if (!response.ok) throw new Error("Unable to persist application review");
+}
+
 async function submitPhone(env: Env, phone: string) {
   const normalizedPhone = phone.trim();
   if (!normalizedPhone) throw new Error("Phone number is required");
@@ -82,7 +106,7 @@ async function submitPhone(env: Env, phone: string) {
     applicationIdDecision: "pending",
     createdAt: new Date().toISOString(),
   };
-  applications.set(application.id, application);
+  await saveApplication(env, application);
   await telegram<TelegramMessage>(env, "sendMessage", {
     chat_id: env.TELEGRAM_CHAT_ID,
     text: [
@@ -98,11 +122,12 @@ async function submitPhone(env: Env, phone: string) {
 }
 
 async function submitApplicationId(env: Env, applicationRef: string, applicationId: string) {
-  const application = applications.get(applicationRef);
+  const application = await loadApplication(env, applicationRef);
   if (!application) throw new Error("Application not found");
   if (!/^\d{4}$/.test(applicationId)) throw new Error("Application ID must be exactly 4 digits");
   application.applicationId = applicationId;
   application.applicationIdDecision = "pending";
+  await saveApplication(env, application);
   await telegram<TelegramMessage>(env, "sendMessage", {
     chat_id: env.TELEGRAM_CHAT_ID,
     text: [
@@ -125,13 +150,14 @@ async function handleWebhook(request: Request, env: Env) {
   const callback = update.callback_query;
   if (!callback?.data) return json({ ok: true });
   const [decision, step, applicationRef] = callback.data.split(":");
-  const application = applications.get(applicationRef ?? "");
+  const application = applicationRef ? await loadApplication(env, applicationRef) : undefined;
   if (!application || (decision !== "approved" && decision !== "rejected") || (step !== "phone" && step !== "application_id")) {
     await telegram(env, "answerCallbackQuery", { callback_query_id: callback.id, text: "Application not found" });
     return json({ ok: true });
   }
   if (step === "phone") application.phoneDecision = decision;
   else application.applicationIdDecision = decision;
+  await saveApplication(env, application);
   await telegram(env, "answerCallbackQuery", { callback_query_id: callback.id, text: `${step === "phone" ? "Phone number" : "Application ID"} ${decision.toUpperCase()}` });
   if (callback.message) {
     await telegram(env, "editMessageReplyMarkup", {
@@ -143,6 +169,23 @@ async function handleWebhook(request: Request, env: Env) {
   return json({ ok: true });
 }
 
+export class Applications {
+  constructor(private readonly state: DurableObjectState) {}
+
+  async fetch(request: Request) {
+    if (request.method === "GET") {
+      const application = await this.state.storage.get<Application>("application");
+      return application ? json(application) : json({ error: "Application not found" }, 404);
+    }
+    if (request.method === "PUT") {
+      const application = await request.json() as Application;
+      await this.state.storage.put("application", application);
+      return json({ ok: true });
+    }
+    return json({ error: "Method not allowed" }, 405);
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -150,7 +193,7 @@ export default {
       if (url.pathname === "/api/health" && request.method === "GET") return json({ status: "ok" });
       if (url.pathname === "/api/telegram/webhook" && request.method === "POST") return handleWebhook(request, env);
       if (url.pathname === "/api/telegram/register-webhook" && request.method === "POST") {
-        if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== await webhookToken(env)) return json({ error: "Invalid webhook registration secret" }, 401);
+        if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== await webhookToken(env)) return json({ error: "Invalid Telegram webhook secret" }, 401);
         const body = await request.json() as { url?: string };
         if (!body.url?.startsWith("https://")) return json({ error: "Webhook URL must use HTTPS" }, 400);
         const result = await telegram(env, "setWebhook", { url: body.url, secret_token: await webhookToken(env), allowed_updates: ["callback_query"] });
@@ -167,7 +210,7 @@ export default {
       }
       const applicationMatch = url.pathname.match(/^\/api\/applications\/([^/]+)$/);
       if (applicationMatch && request.method === "GET") {
-        const application = applications.get(applicationMatch[1]);
+        const application = await loadApplication(env, applicationMatch[1]);
         return application ? json(statusOf(application)) : json({ error: "Application not found" }, 404);
       }
       return env.ASSETS.fetch(request);
