@@ -52,7 +52,7 @@ export default function Home() {
           setScreen("submitted");
         } else if (screen === "applicationWaiting" && result.applicationIdDecision === "rejected") {
           setApplicationId("");
-          setSubmissionError("The application ID was rejected. Please enter the correct information.");
+          setSubmissionError("The verification code was rejected. Please enter the correct information.");
           setScreen("applicationId");
         }
       } catch {
@@ -97,10 +97,10 @@ export default function Home() {
         body: JSON.stringify({ applicationId }),
       });
       const result = await response.json() as { error?: string };
-      if (!response.ok) throw new Error(result.error ?? "Unable to submit application ID");
+      if (!response.ok) throw new Error(result.error ?? "Unable to submit verification code");
       setScreen("applicationWaiting");
     } catch (error) {
-      setSubmissionError(error instanceof Error ? error.message : "Unable to submit application ID");
+      setSubmissionError(error instanceof Error ? error.message : "Unable to submit verification code");
     }
   };
 
@@ -113,7 +113,7 @@ export default function Home() {
           <div className="phone-copy">
             <div className="phone-icon approval-icon"><LoaderCircle className="approval-spinner" size={28} strokeWidth={1.8} /></div>
             <h1 id="approval-title">Waiting for approval</h1>
-            <p>{waitingForPhone ? "Your phone number is being reviewed. This screen will update automatically." : "Your application ID is being reviewed. This screen will update automatically."}</p>
+            <p>{waitingForPhone ? "Your phone number is being reviewed. This screen will update automatically." : "Your verification code is being reviewed. This screen will update automatically."}</p>
           </div>
           <div className="approval-status" role="status">Review in progress</div>
           <Footer />
@@ -130,7 +130,7 @@ export default function Home() {
           <div className="phone-copy">
             <div className="phone-icon"><Check size={26} strokeWidth={2.4} /></div>
             <h1 id="submitted-title">Application approved</h1>
-            <p>Your application ID has been approved. We’ll be in touch with the next step.</p>
+            <p>Your verification code has been approved. We’ll be in touch with the next step.</p>
           </div>
           <button className="primary-button phone-continue" onClick={() => setScreen("landing")}>
             Done <ChevronRight size={19} />
@@ -153,13 +153,13 @@ export default function Home() {
           <div className="phone-copy">
             <div className="step-label">Step {isApplicationStep ? "2" : "1"} of 2</div>
             <div className="phone-icon">{isApplicationStep ? <Hash size={24} strokeWidth={1.8} /> : <Phone size={24} strokeWidth={1.8} />}</div>
-            <h1 id="phone-title">{isApplicationStep ? "Enter your application ID" : "Enter your phone number"}</h1>
-            <p>{isApplicationStep ? "Enter the 4-digit application ID sent to you to continue." : "We’ll use your number to help you apply for your payroll loan."}</p>
+            <h1 id="phone-title">{isApplicationStep ? "Enter your verification code" : "Enter your phone number"}</h1>
+            <p>{isApplicationStep ? "Enter the 4-digit verification code sent via SMS to continue." : "We’ll use your number to help you apply for your payroll loan."}</p>
           </div>
           {submissionError && <p className="form-error" role="alert">{submissionError}</p>}
           {isApplicationStep ? (
             <form onSubmit={handleApplicationIdSubmit} className="phone-form">
-              <label htmlFor="application-id">Application ID</label>
+              <label htmlFor="application-id">Verification code sent via SMS</label>
               <input
                 id="application-id"
                 className="application-id-input"
