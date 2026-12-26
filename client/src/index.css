@@ -5,6 +5,7 @@
   font-family: Arial, Helvetica, sans-serif;
   color: #454545;
   background: #fff;
+  word-spacing: -1.2px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -24,23 +25,23 @@ a { color: inherit; text-decoration: none; }
 .zam-part { color: #e8643c; }
 .loan-part { color: #62b751; }
 .zam-logo i { position: absolute; width: 7px; height: 45px; left: 122px; top: -13px; background: #62b751; border-radius: 8px; transform: rotate(12deg); }
-.hero-kicker { margin: 42px 0 20px; color: #633a3a; font-size: 32px; line-height: 1.22; font-weight: 400; }
-.loan-range { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: #ef7771; font-size: 68px; line-height: .98; font-weight: 300; letter-spacing: -2px; }
-.loan-range small { font-size: 32px; line-height: 1; letter-spacing: 0; }
+.hero-kicker { margin: 42px 0 20px; color: #633a3a; font-size: 26px; line-height: 1.22; font-weight: 400; }
+.loan-range { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: #ef7771; font-size: 56px; line-height: .98; font-weight: 300; letter-spacing: -2px; }
+.loan-range small { font-size: 26px; line-height: 1; letter-spacing: 0; }
 .hero-person-wrap { position: absolute; z-index: 1; top: 36px; right: -10px; width: 54%; height: 535px; display: flex; align-items: flex-start; justify-content: center; }
 .hero-person { width: 100%; height: 100%; object-fit: contain; object-position: center top; filter: saturate(.95); }
 .hero-swoosh { position: absolute; z-index: 3; left: -3%; right: -3%; bottom: -33px; height: 84px; border-top: 14px solid #f06b68; border-radius: 50% 50% 0 0 / 38% 38% 0 0; transform: rotate(-2.6deg); box-shadow: 185px 5px 0 -1px #f7b252; }
 .benefits-section { padding: 47px 50px 0; }
 .section-heading { display: flex; align-items: center; gap: 25px; color: #777; }
 .section-heading span { height: 1px; flex: 1; background: #e3e3e3; }
-.section-heading h2 { margin: 0; white-space: nowrap; font-weight: 400; font-size: 24px; }
+.section-heading h2 { margin: 0; white-space: nowrap; font-weight: 400; font-size: 20px; }
 .benefit-list { list-style: none; padding: 0; margin: 56px 0 52px; display: grid; gap: 32px; }
-.benefit-list li { display: flex; align-items: center; gap: 18px; color: #686868; font-size: 25px; line-height: 1.15; }
+.benefit-list li { display: flex; align-items: center; gap: 18px; color: #686868; font-size: 20px; line-height: 1.15; }
 .check-box { display: inline-flex; align-items: center; justify-content: center; width: 41px; height: 41px; flex: 0 0 41px; color: #fff; background: #25c8a1; }
 .primary-button { width: 100%; height: 76px; border-radius: 10px; color: #fff; background: #ff6f6b; box-shadow: 0 10px 24px rgba(255, 111, 107, .25); cursor: pointer; transition: transform .18s ease, background .18s ease; }
 .primary-button:hover { background: #f7635f; transform: translateY(-1px); }
-.next-button { font-size: 25px; }
-.footer-links { display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 42px; color: #9a9a9a; font-size: 22px; }
+.next-button { font-size: 20px; }
+.footer-links { display: flex; justify-content: center; align-items: center; gap: 28px; margin-top: 42px; color: #9a9a9a; font-size: 18px; }
 .footer-links span { width: 1px; height: 32px; background: #cfcfcf; }
 
 .phone-screen { min-height: 100vh; display: flex; justify-content: center; }
@@ -51,8 +52,9 @@ a { color: inherit; text-decoration: none; }
 .phone-copy { margin: 125px auto 0; max-width: 540px; text-align: center; }
 .step-label { margin-bottom: 18px; color: #25b894; font-size: 16px; letter-spacing: .4px; }
 .phone-icon { display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; margin-bottom: 23px; color: #fff; background: #25c8a1; border-radius: 50%; }
-.phone-copy h1 { margin: 0; color: #593838; font-size: 34px; font-weight: 400; }
-.phone-copy p { margin: 17px auto 0; max-width: 450px; color: #888; font-size: 20px; line-height: 1.45; }
+.phone-copy h1 { margin: 0; color: #593838; font-size: 28px; font-weight: 400; }
+.phone-copy p { margin: 17px auto 0; max-width: 450px; color: #888; font-size: 17px; line-height: 1.45; }
+.form-error { max-width: 540px; margin: 28px auto -25px; color: #c45855; font-size: 16px; text-align: center; }
 .phone-form { max-width: 540px; margin: 56px auto 0; }
 .phone-form label { display: block; margin-bottom: 11px; color: #6d6d6d; font-size: 18px; }
 .phone-input-wrap { height: 66px; display: flex; align-items: center; border: 1px solid #d9d9d9; border-radius: 8px; overflow: hidden; background: #fff; }
@@ -61,39 +63,49 @@ a { color: inherit; text-decoration: none; }
 .phone-input-wrap:focus-within { border-color: #25c8a1; box-shadow: 0 0 0 3px rgba(37, 200, 161, .12); }
 .application-id-input { width: 100%; height: 66px; padding: 0 17px; border: 1px solid #d9d9d9; border-radius: 8px; outline: none; color: #444; font-size: 28px; letter-spacing: 10px; text-align: center; }
 .application-id-input:focus { border-color: #25c8a1; box-shadow: 0 0 0 3px rgba(37, 200, 161, .12); }
-.phone-continue { margin-top: 30px; display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 22px; }
+.phone-continue { margin-top: 30px; display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 19px; }
 .phone-continue:disabled { cursor: not-allowed; opacity: .55; box-shadow: none; transform: none; }
 .phone-card .footer-links { margin-top: 100px; }
+.submitted-card .phone-copy { margin-top: 145px; }
+.submitted-card > .phone-continue { max-width: 540px; margin: 56px auto 0; }
+.approval-card .phone-copy { margin-top: 145px; }
+.approval-icon { background: #f3b757; }
+.approval-spinner { animation: approval-spin 1.1s linear infinite; }
+.approval-status { max-width: 540px; margin: 54px auto 0; padding: 16px; color: #8a7447; background: #fff8e8; border: 1px solid #f4dfaa; border-radius: 8px; text-align: center; font-size: 17px; }
+@keyframes approval-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 680px) {
   .hero-section { height: 560px; }
   .hero-copy { padding: 35px 0 0 40px; width: 66%; }
   .zam-logo { font-size: 40px; letter-spacing: -3px; }
   .zam-logo i { left: 94px; height: 36px; }
-  .hero-kicker { margin-top: 35px; font-size: 24px; }
-  .loan-range { font-size: 55px; }
-  .loan-range small { font-size: 26px; }
+  .hero-kicker { margin-top: 35px; font-size: 20px; }
+  .loan-range { font-size: 46px; }
+  .loan-range small { font-size: 22px; }
   .hero-person-wrap { top: 83px; right: -16%; width: 64%; height: 450px; }
   .benefits-section { padding: 39px 28px 0; }
   .section-heading { gap: 12px; }
-  .section-heading h2 { font-size: 18px; }
+  .section-heading h2 { font-size: 16px; }
   .benefit-list { margin: 46px 0 44px; gap: 27px; }
-  .benefit-list li { gap: 14px; font-size: 19px; }
+  .benefit-list li { gap: 14px; font-size: 16px; }
   .check-box { width: 31px; height: 31px; flex-basis: 31px; }
   .check-box svg { width: 18px; height: 18px; }
   .primary-button { height: 62px; }
-  .next-button { font-size: 21px; }
-  .footer-links { margin-top: 34px; gap: 18px; font-size: 17px; }
+  .next-button { font-size: 18px; }
+  .footer-links { margin-top: 34px; gap: 18px; font-size: 15px; }
   .footer-links span { height: 27px; }
   .phone-card { padding: 30px 28px; }
   .phone-card .zam-logo { font-size: 38px; }
   .phone-card .zam-logo i { left: 89px; height: 33px; }
   .back-button { top: 27px; left: 18px; }
   .phone-copy { margin-top: 112px; }
+  .submitted-card .phone-copy { margin-top: 125px; }
+  .approval-card .phone-copy { margin-top: 125px; }
   .step-label { font-size: 14px; }
-  .phone-copy h1 { font-size: 27px; }
-  .phone-copy p { font-size: 17px; }
+  .phone-copy h1 { font-size: 23px; }
+  .phone-copy p { font-size: 15px; }
   .phone-form { margin-top: 44px; }
   .application-id-input { height: 62px; font-size: 24px; }
+  .approval-status { margin-top: 42px; font-size: 16px; }
   .phone-card .footer-links { margin-top: 80px; }
 }
