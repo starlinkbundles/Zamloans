@@ -75,25 +75,25 @@ a { color: inherit; text-decoration: none; }
 @keyframes approval-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 680px) {
-  .hero-section { height: 560px; }
+  .hero-section { height: 430px; }
   .hero-copy { padding: 35px 0 0 40px; width: 66%; }
   .zam-logo { font-size: 40px; letter-spacing: -3px; }
   .zam-logo i { left: 94px; height: 36px; }
-  .hero-kicker { margin-top: 35px; font-size: 20px; }
-  .loan-range { font-size: 46px; }
-  .loan-range small { font-size: 22px; }
-  .hero-person-wrap { top: 83px; right: -16%; width: 64%; height: 450px; }
-  .benefits-section { padding: 39px 28px 0; }
-  .section-heading { gap: 12px; }
+  .hero-kicker { margin-top: 24px; margin-bottom: 14px; font-size: 18px; }
+  .loan-range { gap: 7px; font-size: 39px; }
+  .loan-range small { font-size: 19px; }
+  .hero-person-wrap { top: 63px; right: -16%; width: 64%; height: 365px; }
+  .benefits-section { padding: 25px 22px 0; }
+  .section-heading { gap: 10px; }
   .section-heading h2 { font-size: 16px; }
-  .benefit-list { margin: 46px 0 44px; gap: 27px; }
-  .benefit-list li { gap: 14px; font-size: 16px; }
-  .check-box { width: 31px; height: 31px; flex-basis: 31px; }
-  .check-box svg { width: 18px; height: 18px; }
-  .primary-button { height: 62px; }
-  .next-button { font-size: 18px; }
-  .footer-links { margin-top: 34px; gap: 18px; font-size: 15px; }
-  .footer-links span { height: 27px; }
+  .benefit-list { margin: 25px 0 27px; gap: 16px; }
+  .benefit-list li { gap: 12px; font-size: 15px; }
+  .check-box { width: 28px; height: 28px; flex-basis: 28px; }
+  .check-box svg { width: 17px; height: 17px; }
+  .primary-button { height: 54px; }
+  .next-button { font-size: 17px; }
+  .footer-links { margin-top: 22px; gap: 14px; font-size: 13px; }
+  .footer-links span { height: 22px; }
   .phone-card { padding: 30px 28px; }
   .phone-card .zam-logo { font-size: 38px; }
   .phone-card .zam-logo i { left: 89px; height: 33px; }
