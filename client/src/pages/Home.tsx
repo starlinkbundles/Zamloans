@@ -1,7 +1,7 @@
 import { ArrowLeft, Check, ChevronRight, Hash, LoaderCircle, Phone } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
 
-const HERO_IMAGE = "/manus-storage/public/async-images/SXxcSAzaTIC53I7ypYov4C/image-1.webp";
+const HERO_IMAGE = "/assets/zamloan-hero.webp";
 
 type Screen = "landing" | "phone" | "phoneWaiting" | "applicationId" | "applicationWaiting" | "submitted";
 
