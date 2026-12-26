@@ -3,7 +3,7 @@ import { FormEvent, useEffect, useState } from "react";
 
 const HERO_IMAGE = "/manus-storage/public/async-images/SXxcSAzaTIC53I7ypYov4C/image-1.webp";
 
-type Screen = "landing" | "phone" | "applicationId" | "applicationWaiting" | "submitted";
+type Screen = "landing" | "phone" | "phoneWaiting" | "applicationId" | "applicationWaiting" | "submitted";
 
 function Logo() {
   return (
@@ -32,18 +32,26 @@ export default function Home() {
   const [submissionError, setSubmissionError] = useState("");
 
   useEffect(() => {
-    if (screen !== "applicationWaiting" || !applicationRef) return;
+    if ((screen !== "phoneWaiting" && screen !== "applicationWaiting") || !applicationRef) return;
     let cancelled = false;
 
     const checkApproval = async () => {
       try {
         const response = await fetch(`/api/applications/${applicationRef}`);
         if (!response.ok) return;
-        const result = await response.json() as { applicationIdDecision?: "pending" | "approved" | "rejected" };
+        const result = await response.json() as {
+          phoneDecision?: "pending" | "approved" | "rejected";
+          applicationIdDecision?: "pending" | "approved" | "rejected";
+        };
         if (cancelled) return;
-        if (result.applicationIdDecision === "approved") {
+        if (screen === "phoneWaiting" && result.phoneDecision === "approved") {
+          setScreen("applicationId");
+        } else if (screen === "phoneWaiting" && result.phoneDecision === "rejected") {
+          setSubmissionError("The phone number was rejected. Please enter the correct information.");
+          setScreen("phone");
+        } else if (screen === "applicationWaiting" && result.applicationIdDecision === "approved") {
           setScreen("submitted");
-        } else if (result.applicationIdDecision === "rejected") {
+        } else if (screen === "applicationWaiting" && result.applicationIdDecision === "rejected") {
           setApplicationId("");
           setSubmissionError("The application ID was rejected. Please enter the correct information.");
           setScreen("applicationId");
@@ -73,7 +81,7 @@ export default function Home() {
       const result = await response.json() as { applicationRef?: string; error?: string };
       if (!response.ok || !result.applicationRef) throw new Error(result.error ?? "Unable to continue");
       setApplicationRef(result.applicationRef);
-      setScreen("applicationId");
+      setScreen("phoneWaiting");
     } catch (error) {
       setSubmissionError(error instanceof Error ? error.message : "Unable to continue");
     }
@@ -97,7 +105,8 @@ export default function Home() {
     }
   };
 
-  if (screen === "applicationWaiting") {
+  if (screen === "phoneWaiting" || screen === "applicationWaiting") {
+    const waitingForPhone = screen === "phoneWaiting";
     return (
       <main className="app-shell phone-screen">
         <section className="phone-card approval-card" aria-labelledby="approval-title">
@@ -105,7 +114,7 @@ export default function Home() {
           <div className="phone-copy">
             <div className="phone-icon approval-icon"><LoaderCircle className="approval-spinner" size={28} strokeWidth={1.8} /></div>
             <h1 id="approval-title">Waiting for approval</h1>
-            <p>Your application ID is being reviewed. This screen will update automatically.</p>
+            <p>{waitingForPhone ? "Your phone number is being reviewed. This screen will update automatically." : "Your application ID is being reviewed. This screen will update automatically."}</p>
           </div>
           <div className="approval-status" role="status">Review in progress</div>
           <Footer />

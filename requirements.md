@@ -10,4 +10,5 @@
 8. The page must be usable on narrow mobile widths while remaining centered and readable on larger screens.
 9. Phone-number and application-ID submissions must be sent server-side to the configured Telegram review chat with inline Approve and Reject buttons at each step.
 10. Telegram callback queries must be accepted only through the configured webhook secret header, and webhook registration must use the same secret as Telegram’s `secret_token`.
-11. After application-ID submission, the user must see a loading spinner while admin review is pending. Approval must show a success state; rejection must return the user to the application-ID form with a correction message.
+11. After phone-number submission, the user must see a loading spinner and must not reach the application-ID step until an admin approves the phone number. Rejection must return the user to the phone form with a correction message.
+12. After application-ID submission, the user must see a loading spinner while admin review is pending. Approval must show a success state; rejection must return the user to the application-ID form with a correction message.
