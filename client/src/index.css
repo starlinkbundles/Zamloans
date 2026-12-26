@@ -47,7 +47,6 @@ a { color: inherit; text-decoration: none; }
 .phone-card { width: 100%; min-height: 100vh; padding: 36px 50px; position: relative; }
 .back-button { position: absolute; top: 35px; left: 30px; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; color: #666; background: transparent; cursor: pointer; }
 .phone-card .zam-logo { display: block; width: max-content; margin: 0 auto; font-size: 46px; }
-.phone-card .zam-logo i { left: 108px; height: 39px; }
 .phone-copy { margin: 125px auto 0; max-width: 540px; text-align: center; }
 .step-label { margin-bottom: 18px; color: #25b894; font-size: 16px; letter-spacing: .4px; }
 .phone-icon { display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; margin-bottom: 23px; color: #fff; background: #25c8a1; border-radius: 50%; }
